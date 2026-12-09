@@ -4,7 +4,7 @@
 
 | 項目 | 内容 |
 |---|---|
-| バージョン | 1.0.0 |
+| バージョン | 2.0.0 |
 | 状態 | 公開中 |
 | 公開先 | [miaq.vercel.app](https://miaq.vercel.app) |
 | 実装 | HTML / CSS / JavaScript（静的サイト）＋ Windows版（.NET 8 / WinForms） |

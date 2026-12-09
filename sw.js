@@ -1,7 +1,7 @@
 // 📦 Make It a Quote Webメーカー の Service Worker。
 // アプリの殻（HTML / CSS / JS / フォント / アイコン）をキャッシュし、
 // オフラインでも生成ツールが動くようにする。戦略は stale-while-revalidate。
-const CACHE = "miaq-v1";
+const CACHE = "miaq-v2";
 const CORE = [
   "/",
   "/index.html",

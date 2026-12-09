@@ -406,7 +406,7 @@ function initSecret() {
   function apply(theme) {
     root.setAttribute("data-theme", theme);
     var btn = document.getElementById("themeToggle");
-    if (btn) btn.textContent = theme === "light" ? "☀️" : "🌙";
+    if (btn) btn.setAttribute("aria-label", theme === "light" ? "ダークテーマに切り替え" : "ライトテーマに切り替え");
   }
   // head 内の先行スクリプトで data-theme が付いていればそれを優先する
   var current = root.getAttribute("data-theme");
