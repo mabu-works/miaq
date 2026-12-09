@@ -18,7 +18,9 @@ function ensureFonts() {
     var serif = new FontFace(Q.SERIF, "url(fonts/ZenOldMincho-Regular.ttf)");
     var sans = new FontFace(Q.SANS, "url(fonts/NotoSansJP-Regular.ttf)");
     var loaded = await Promise.all([serif.load(), sans.load()]);
-    loaded.forEach(function (face) { document.fonts.add(face); });
+    loaded.forEach(function (face) {
+      document.fonts.add(face);
+    });
     // 🔤 Canvas の計測前にフォントが使える状態まで待つ
     await document.fonts.load('62px "' + Q.SERIF + '"');
     await document.fonts.load('17px "' + Q.SANS + '"');
@@ -34,12 +36,16 @@ var state = {
   avatarImage: null, // HTMLImageElement | HTMLCanvasElement | null
   avatarObjectUrl: null,
   generated: false,
-  downloadUrl: null
+  downloadUrl: null,
 };
 
-function $(id) { return document.getElementById(id); }
+function $(id) {
+  return document.getElementById(id);
+}
 
-function createCanvas() { return document.createElement("canvas"); }
+function createCanvas() {
+  return document.createElement("canvas");
+}
 
 // 💬 ステータスメッセージを表示する
 function setStatus(msg, isError) {
@@ -112,10 +118,16 @@ function loadAvatarFile(file) {
   var img = new Image();
   img.onload = function () {
     setAvatarImage(img, file.name);
-    setStatus("アバター画像を読み込みました。「画像を生成」を押してください。", false);
+    setStatus(
+      "アバター画像を読み込みました。「画像を生成」を押してください。",
+      false,
+    );
   };
   img.onerror = function () {
-    setStatus("画像の読み込みに失敗しました。別のファイルで試してください。", true);
+    setStatus(
+      "画像の読み込みに失敗しました。別のファイルで試してください。",
+      true,
+    );
   };
   img.src = url;
 }
@@ -152,12 +164,16 @@ async function generate(useSampleDummy) {
       avatar = Q.fallbackAvatar(displayName, createCanvas);
     }
 
-    Q.renderQuoteImage(els.canvas, {
-      text: text,
-      displayName: displayName,
-      username: username,
-      avatar: avatar
-    }, createCanvas);
+    Q.renderQuoteImage(
+      els.canvas,
+      {
+        text: text,
+        displayName: displayName,
+        username: username,
+        avatar: avatar,
+      },
+      createCanvas,
+    );
 
     state.generated = true;
     els.emptyHint.classList.add("hidden");
@@ -179,11 +195,17 @@ async function generate(useSampleDummy) {
       els.downloadBtn.download = Q.downloadFileName(username);
       els.downloadBtn.classList.remove("disabled");
       els.downloadBtn.setAttribute("aria-disabled", "false");
-      setStatus("生成しました。プレビューを確認して「PNGをダウンロード」を押してください。", false);
+      setStatus(
+        "生成しました。プレビューを確認して「PNGをダウンロード」を押してください。",
+        false,
+      );
     }, "image/png");
   } catch (err) {
     console.error(err);
-    setStatus("生成に失敗しました: " + (err && err.message ? err.message : err), true);
+    setStatus(
+      "生成に失敗しました: " + (err && err.message ? err.message : err),
+      true,
+    );
   } finally {
     els.generateBtn.disabled = false;
   }
@@ -226,7 +248,9 @@ function init() {
   ctx.fillStyle = Q.BG;
   ctx.fillRect(0, 0, Q.IMAGE_WIDTH, Q.IMAGE_HEIGHT);
 
-  els.dropZone.addEventListener("click", function () { els.avatarInput.click(); });
+  els.dropZone.addEventListener("click", function () {
+    els.avatarInput.click();
+  });
   els.dropZone.addEventListener("keydown", function (e) {
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
@@ -249,15 +273,20 @@ function init() {
     });
   });
   els.dropZone.addEventListener("drop", function (e) {
-    var file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    var file =
+      e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
     loadAvatarFile(file);
   });
 
   els.clearAvatarBtn.addEventListener("click", clearAvatar);
   els.displayName.addEventListener("input", updateAvatarPreviewInitial);
   els.quoteText.addEventListener("input", updateCharCount);
-  els.generateBtn.addEventListener("click", function () { generate(false); });
-  els.regenerateBtn.addEventListener("click", function () { generate(false); });
+  els.generateBtn.addEventListener("click", function () {
+    generate(false);
+  });
+  els.regenerateBtn.addEventListener("click", function () {
+    generate(false);
+  });
   els.sampleBtn.addEventListener("click", fillSample);
   els.downloadBtn.addEventListener("click", function (e) {
     if (els.downloadBtn.classList.contains("disabled")) e.preventDefault();
@@ -268,10 +297,18 @@ function init() {
   initSecret();
 
   ensureFonts()
-    .then(function () { setStatus("準備できました。入力して「画像を生成」を押してください。", false); })
+    .then(function () {
+      setStatus(
+        "準備できました。入力して「画像を生成」を押してください。",
+        false,
+      );
+    })
     .catch(function (err) {
       console.error(err);
-      setStatus("フォントの読み込みに失敗しました。再読み込みしてください。", true);
+      setStatus(
+        "フォントの読み込みに失敗しました。再読み込みしてください。",
+        true,
+      );
     });
 }
 
@@ -313,7 +350,10 @@ async function fetchDiscordAvatar() {
     var json = await res.json();
     data = json && json.data;
   } catch (e) {
-    setSecretStatus("照会に失敗しました。通信環境を確認してもう一度お試しください。", true);
+    setSecretStatus(
+      "照会に失敗しました。通信環境を確認してもう一度お試しください。",
+      true,
+    );
     els.secretFetchBtn.disabled = false;
     return;
   }
@@ -331,8 +371,16 @@ async function fetchDiscordAvatar() {
     els.username.value = data.username || "";
     els.secretAvatarLink.href = fullUrl;
     els.secretLinks.hidden = false;
-    setSecretStatus("「" + (data.global_name || data.username) + "」のアイコンを設定しました。表示名とユーザー名も反映しています。", false);
-    setStatus("Discord のアイコンを読み込みました。「画像を生成」を押してください。", false);
+    setSecretStatus(
+      "「" +
+        (data.global_name || data.username) +
+        "」のアイコンを設定しました。表示名とユーザー名も反映しています。",
+      false,
+    );
+    setStatus(
+      "Discord のアイコンを読み込みました。「画像を生成」を押してください。",
+      false,
+    );
     els.secretFetchBtn.disabled = false;
   };
   img.onerror = function () {
@@ -379,7 +427,9 @@ function initSecret() {
   if (trigger) {
     trigger.addEventListener("click", function () {
       var now = Date.now();
-      taps = taps.filter(function (t) { return now - t < 2000; });
+      taps = taps.filter(function (t) {
+        return now - t < 2000;
+      });
       taps.push(now);
       if (taps.length >= 5) {
         toggleSecretPanel();
@@ -406,12 +456,20 @@ function initSecret() {
   function apply(theme) {
     root.setAttribute("data-theme", theme);
     var btn = document.getElementById("themeToggle");
-    if (btn) btn.setAttribute("aria-label", theme === "light" ? "ダークテーマに切り替え" : "ライトテーマに切り替え");
+    if (btn)
+      btn.setAttribute(
+        "aria-label",
+        theme === "light" ? "ダークテーマに切り替え" : "ライトテーマに切り替え",
+      );
   }
   // head 内の先行スクリプトで data-theme が付いていればそれを優先する
   var current = root.getAttribute("data-theme");
   if (current !== "light" && current !== "dark") {
-    try { current = localStorage.getItem("miaq-theme"); } catch (e) { current = null; }
+    try {
+      current = localStorage.getItem("miaq-theme");
+    } catch (e) {
+      current = null;
+    }
   }
   apply(current === "light" ? "light" : "dark");
   var btn = document.getElementById("themeToggle");
@@ -419,7 +477,11 @@ function initSecret() {
     btn.addEventListener("click", function () {
       var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
       apply(next);
-      try { localStorage.setItem("miaq-theme", next); } catch (e) { /* 保存できなくても切り替え自体は有効 */ }
+      try {
+        localStorage.setItem("miaq-theme", next);
+      } catch (e) {
+        /* 保存できなくても切り替え自体は有効 */
+      }
     });
   }
 })();

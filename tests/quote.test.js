@@ -27,7 +27,11 @@ test("wrapText: 短い文は1行のまま", () => {
 
 test("wrapText: 幅を超えたら折り返す", () => {
   // 1文字10px・幅25px なら2文字/行
-  assert.deepEqual(Q.wrapText("あいうえお", 25, measureAt(10)), ["あい", "うえ", "お"]);
+  assert.deepEqual(Q.wrapText("あいうえお", 25, measureAt(10)), [
+    "あい",
+    "うえ",
+    "お",
+  ]);
 });
 
 test("wrapText: 行頭禁則の文字は前の行に追い込む", () => {
@@ -37,7 +41,11 @@ test("wrapText: 行頭禁則の文字は前の行に追い込む", () => {
 });
 
 test("wrapText: 行末禁則の開き括弧は次の行へ送る", () => {
-  assert.deepEqual(Q.wrapText("あ「いう", 25, measureAt(10)), ["あ", "「い", "う"]);
+  assert.deepEqual(Q.wrapText("あ「いう", 25, measureAt(10)), [
+    "あ",
+    "「い",
+    "う",
+  ]);
 });
 
 test("wrapText: 行頭の空白（半角・全角）は捨てる", () => {
@@ -49,7 +57,11 @@ test("wrapText: 行頭の空白（半角・全角）は捨てる", () => {
 
 test("wrapText: 改行は段落として扱い、空段落は空行になる", () => {
   assert.deepEqual(Q.wrapText("あ\nい", 100, measureAt(10)), ["あ", "い"]);
-  assert.deepEqual(Q.wrapText("あ\n\nい", 100, measureAt(10)), ["あ", "", "い"]);
+  assert.deepEqual(Q.wrapText("あ\n\nい", 100, measureAt(10)), [
+    "あ",
+    "",
+    "い",
+  ]);
   assert.deepEqual(Q.wrapText("あ\r\nい", 100, measureAt(10)), ["あ", "い"]);
 });
 
@@ -119,7 +131,12 @@ test("coverRect: 横長・縦長・同寸", () => {
   assert.equal(tall.dx, 0);
   assert.equal(tall.dy, -325);
   // 同寸はそのまま
-  assert.deepEqual(Q.coverRect(640, 630, 640, 630), { dx: 0, dy: 0, dw: 640, dh: 630 });
+  assert.deepEqual(Q.coverRect(640, 630, 640, 630), {
+    dx: 0,
+    dy: 0,
+    dw: 640,
+    dh: 630,
+  });
 });
 
 // ==========================================
@@ -168,28 +185,45 @@ test("downloadFileName: 安全な名前に置換する", () => {
 // 🤫 Discord アイコン
 // ==========================================
 test("discordAvatarUrl: カスタムアイコンがある場合", () => {
-  const user = { id: "123456789012345678", avatar: "abcdef", discriminator: "0" };
+  const user = {
+    id: "123456789012345678",
+    avatar: "abcdef",
+    discriminator: "0",
+  };
   assert.equal(
     Q.discordAvatarUrl(user, 1024),
-    "https://cdn.discordapp.com/avatars/123456789012345678/abcdef.png?size=1024"
+    "https://cdn.discordapp.com/avatars/123456789012345678/abcdef.png?size=1024",
   );
 });
 
 test("discordAvatarUrl: デフォルトアイコン（新方式 discriminator=0）", () => {
   const id = "123456789012345678";
   const expected = Number((BigInt(id) >> 22n) % 6n);
-  const url = Q.discordAvatarUrl({ id, avatar: null, discriminator: "0" }, 1024);
-  assert.equal(url, "https://cdn.discordapp.com/embed/avatars/" + expected + ".png");
+  const url = Q.discordAvatarUrl(
+    { id, avatar: null, discriminator: "0" },
+    1024,
+  );
+  assert.equal(
+    url,
+    "https://cdn.discordapp.com/embed/avatars/" + expected + ".png",
+  );
 });
 
 test("discordAvatarUrl: デフォルトアイコン（旧方式 discriminator）", () => {
   // 1234 % 5 = 4
-  const url = Q.discordAvatarUrl({ id: "123456789012345678", avatar: null, discriminator: "1234" }, 1024);
+  const url = Q.discordAvatarUrl(
+    { id: "123456789012345678", avatar: null, discriminator: "1234" },
+    1024,
+  );
   assert.equal(url, "https://cdn.discordapp.com/embed/avatars/4.png");
 });
 
 test("defaultAvatarIndex: 0..5 / 0..4 の範囲に収まる", () => {
-  for (const id of ["100000000000000000", "999999999999999999", "12345678901234567"]) {
+  for (const id of [
+    "100000000000000000",
+    "999999999999999999",
+    "12345678901234567",
+  ]) {
     const idx = Q.defaultAvatarIndex({ id, discriminator: "0" });
     assert.ok(idx >= 0 && idx <= 5);
   }

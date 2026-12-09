@@ -56,12 +56,12 @@
 コードファイルはすべて新規に書き直し、以下だけを旧リポジトリから引き継いだ
 （いずれも再生成できない配布物・ブランド資産のため）。
 
-| ファイル | MD5 |
-|---|---|
+| ファイル                       | MD5                              |
+| ------------------------------ | -------------------------------- |
 | fonts/ZenOldMincho-Regular.ttf | 8b5c509fb2f3125fe2acb3ca270f0f51 |
-| fonts/NotoSansJP-Regular.ttf | a5883928437697c5345f9b6660fc54bc |
-| icons/icon-192.png | b200ce5eb68c1597a25368468b1538cf |
-| icons/icon-512.png | b2a278d54ccc8a14891214333eaed5d6 |
+| fonts/NotoSansJP-Regular.ttf   | a5883928437697c5345f9b6660fc54bc |
+| icons/icon-192.png             | b200ce5eb68c1597a25368468b1538cf |
+| icons/icon-512.png             | b2a278d54ccc8a14891214333eaed5d6 |
 
 ## 判断記録
 

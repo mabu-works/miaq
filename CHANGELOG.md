@@ -2,6 +2,14 @@
 
 更新履歴はこのファイルに記録します。
 
+## v2.0.1（2026-12-09）
+
+### 変更
+
+- コード整形: 全ファイル（HTML / CSS / JS / JSON / Markdown）を Prettier 既定＋本リポジトリの `.prettierrc`（インデント2・ダブルクォート・セミコロンあり・LF・最終行改行）で統一整形。あわせて `.editorconfig` を追加。ロジック・期待値・文言・公開URLは変更なし。
+- `vercel.json` と `manifest.webmanifest` を1行圧縮JSONから整形済みJSONへ変更（内容は同一）。
+- ディレクトリ構造は現行構成（ルートに `index.html` / `style.css` / `sw.js` / `manifest.webmanifest`、スクリプトは `js/`、アイコンは `icons/`、フォントは `fonts/`、テストは `tests/`）が小規模ツールサイト群の共通型と一致しているため、配置変更なし。
+
 ## v2.0.0（2026-12-09）
 
 ### 変更

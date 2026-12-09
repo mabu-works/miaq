@@ -2,13 +2,13 @@
 
 アバター画像とテキストから引用画像（1200×630 PNG）を生成する Web ツール。
 
-| 項目 | 内容 |
-|---|---|
-| バージョン | 2.0.0 |
-| 状態 | 公開中 |
-| 公開先 | [miaq.vercel.app](https://miaq.vercel.app) |
-| 実装 | HTML / CSS / JavaScript（静的サイト）＋ Windows版（.NET 8 / WinForms） |
-| 更新履歴 | [CHANGELOG.md](CHANGELOG.md) |
+| 項目       | 内容                                                                   |
+| ---------- | ---------------------------------------------------------------------- |
+| バージョン | 2.0.1                                                                  |
+| 状態       | 公開中                                                                 |
+| 公開先     | [miaq.vercel.app](https://miaq.vercel.app)                             |
+| 実装       | HTML / CSS / JavaScript（静的サイト）＋ Windows版（.NET 8 / WinForms） |
+| 更新履歴   | [CHANGELOG.md](CHANGELOG.md)                                           |
 
 ## 📖 概要
 
@@ -54,16 +54,16 @@ Discord Bot「Make It a Quote」の描画処理をブラウザ Canvas に移植�
 
 ## 📁 ファイル構成
 
-| パス | 役割 |
-|---|---|
-| `index.html` | ページ本体 |
-| `style.css` | スタイル（ダーク/ライトテーマ） |
-| `js/quote.js` | 描画コア（折り返し・自動縮小・グレースケール・描画本体） |
-| `js/app.js` | 画面の配線（入力・生成・ダウンロード・隠し機能・テーマ） |
-| `tests/` | 純粋ロジックの単体テスト（`npm test`） |
-| `fonts/` | 同梱フォント（Zen Old Mincho / Noto Sans JP） |
-| `sw.js` | Service Worker |
-| `manifest.webmanifest` | PWA マニフェスト |
-| `icons/` | アイコン |
-| `windows/` | Windows 版（.NET 8 / WinForms） |
-| `vercel.json` | Vercel の設定（セキュリティヘッダ・フォントの長期キャッシュ） |
+| パス                   | 役割                                                          |
+| ---------------------- | ------------------------------------------------------------- |
+| `index.html`           | ページ本体                                                    |
+| `style.css`            | スタイル（ダーク/ライトテーマ）                               |
+| `js/quote.js`          | 描画コア（折り返し・自動縮小・グレースケール・描画本体）      |
+| `js/app.js`            | 画面の配線（入力・生成・ダウンロード・隠し機能・テーマ）      |
+| `tests/`               | 純粋ロジックの単体テスト（`npm test`）                        |
+| `fonts/`               | 同梱フォント（Zen Old Mincho / Noto Sans JP）                 |
+| `sw.js`                | Service Worker                                                |
+| `manifest.webmanifest` | PWA マニフェスト                                              |
+| `icons/`               | アイコン                                                      |
+| `windows/`             | Windows 版（.NET 8 / WinForms）                               |
+| `vercel.json`          | Vercel の設定（セキュリティヘッダ・フォントの長期キャッシュ） |
