@@ -462,7 +462,7 @@ function initSecret() {
         theme === "light" ? "ダークテーマに切り替え" : "ライトテーマに切り替え",
       );
   }
-  // head 内の先行スクリプトで data-theme が付いていればそれを優先する
+  // 🌙 head 内の先行スクリプトで data-theme が付いていればそれを優先する
   var current = root.getAttribute("data-theme");
   if (current !== "light" && current !== "dark") {
     try {
@@ -480,7 +480,7 @@ function initSecret() {
       try {
         localStorage.setItem("miaq-theme", next);
       } catch (e) {
-        /* 保存できなくても切り替え自体は有効 */
+        /* 💾 保存できなくても切り替え自体は有効 */
       }
     });
   }

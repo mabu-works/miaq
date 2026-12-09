@@ -237,7 +237,7 @@
   // ==========================================
   // 🎨 描画本体
   // ==========================================
-  // input: { text, displayName, username, avatar }
+  // 📌 input: { text, displayName, username, avatar }
   // avatar は画像または Canvas。createCanvas はオフスクリーン生成用。
   function renderQuoteImage(canvas, input, createCanvas) {
     var ctx = canvas.getContext("2d");
